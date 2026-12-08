@@ -48,8 +48,8 @@ job-feed-starter/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd job-feed-starter
+git clone https://github.com/Ssachin2003an/beep-engineering-job-feed.git
+cd beep-engineering-job-feed
 ```
 
 Install the testing dependency:

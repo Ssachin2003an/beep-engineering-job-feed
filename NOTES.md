@@ -1,13 +1,11 @@
 
 # Engineering Task Notes
-
-- Fixed case-sensitive city normalization and city aliases.
+- Fixed case-insensitive city normalization and city aliases.
 - Fixed experience parsing to select the lowest accepted years.
-- Fixed duplicate detection for company, title and city.
-- Implemented the required search(jobs, city, role_contains, fresher_only) function.
-- Added a Python HTTP API at GET /jobs.
+- Fixed duplicate detection using normalized company, title and city.
+- Implemented search(jobs, city, role_contains, fresher_only).
+- Added GET /jobs HTTP API using Python's built-in HTTP server.
 - Added city and job title filtering.
-- Results are sorted by newest posting date.
-- Used Python's built-in HTTP server without external frameworks.
-- Kept the original tests unchanged.
+- Sorted search results by newest posting date.
+- Kept the original tests unchanged; all three pass.
 - Did not implement the optional frontend track.

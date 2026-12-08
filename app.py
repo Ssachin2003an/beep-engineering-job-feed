@@ -1,10 +1,12 @@
 
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from pathlib import Path
 
 from jobfeed.feed import load, search
+
 
 BASE_DIR = Path(__file__).resolve().parent
 JOBS_FILE = BASE_DIR / "data" / "jobs.json"
@@ -58,11 +60,17 @@ class JobHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
 
+    def log_message(self, format, *args):
+        print(f"{self.client_address[0]} - {format % args}")
+
 
 if __name__ == "__main__":
-    server = HTTPServer(("127.0.0.1", 8000), JobHandler)
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", 8000))
 
-    print("Job Feed API running at http://localhost:8000")
+    server = ThreadingHTTPServer((host, port), JobHandler)
+
+    print(f"Job Feed API running on {host}:{port}")
 
     try:
         server.serve_forever()
